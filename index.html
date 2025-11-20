@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warung Makan Sedap</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="fade-in">
+    <div class="container">
+        <h1>Warung Makan Sedap</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">Tentang</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+                <li><a href="reservation.html">Reservasi</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="overlay"></div>
+    <div class="container hero-content">
+        <h1 class="fade-in-delay">Selamat Datang di Warung Makan Sedap</h1>
+        <p class="fade-in-delay2">Rasakan cita rasa makanan lezat dengan harga bersahabat!</p>
+        <a href="#menu" class="btn fade-in-delay3">Lihat Menu</a>
+    </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu">
+    <div class="container">
+        <h2 class="fade-in">Menu Favorit</h2>
+        <div class="menu-items">
+            <div class="menu-item fade-in-scroll">
+                <img src="picture/nasi.jpeg" alt="Nasi Goreng">
+                <h3>Nasi Goreng</h3>
+                <p>Rp15.000,-</p>
+            </div>
+            <div class="menu-item fade-in-scroll">
+                <img src="picture/mie.jpeg" alt="Mie Ayam">
+                <h3>Mie Ayam</h3>
+                <p>Rp12.000,-</p>
+            </div>
+            <div class="menu-item fade-in-scroll">
+                <img src="picture/sate.jpeg" alt="Sate Ayam">
+                <h3>Sate Ayam</h3>
+                <p>Rp20.000,-</p>
+            </div>
+            <div class="menu-item fade-in-scroll">
+                <img src="picture/bakso.jpeg" alt="Bakso">
+                <h3>Bakso</h3>
+                <p>Rp18.000,-</p>
+            </div>
+            <div class="menu-item fade-in-scroll">
+                <img src="picture/soto.jpeg" alt="Soto">
+                <h3>Soto</h3>
+                <p>Rp10.000,-</p>
+            </div>
+            <div class="menu-item fade-in-scroll">
+                <img src="picture/jeruk.jpeg" alt="Es Jeruk">
+                <h3>Es Jeruk</h3>
+                <p>Rp8.000,-</p>
+            </div>
+            <div class="menu-item fade-in-scroll">
+                <img src="picture/teh.jpeg" alt="Es Teh">
+                <h3>Es Teh</h3>
+                <p>Rp5.000,-</p>
+            </div>
+            <div class="menu-item fade-in-scroll">
+                <img src="picture/buah.jpeg" alt="Es Buah">
+                <h3>Es Buah</h3>
+                <p>Rp12.000,-</p>
+            </div>
+            <div class="menu-item fade-in-scroll">
+                <img src="picture/cappucino.jpeg" alt="Es Cappucino">
+                <h3>Es Cappucino</h3>
+                <p>Rp8.000,-</p>
+            </div>
+            <div class="menu-item fade-in-scroll">
+                <img src="picture/mineral.jpeg" alt="Air Mineral">
+                <h3>Air Mineral</h3>
+                <p>Rp3.000,-</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<script>
+// Scroll Reveal
+const scrollElements = document.querySelectorAll('.fade-in-scroll');
+const elementInView = (el, offset = 0) => el.getBoundingClientRect().top <= (window.innerHeight || document.documentElement.clientHeight) - offset;
+const displayScrollElement = el => el.classList.add('active');
+const hideScrollElement = el => el.classList.remove('active');
+const handleScrollAnimation = () => scrollElements.forEach(el => elementInView(el, 100) ? displayScrollElement(el) : hideScrollElement(el));
+window.addEventListener('scroll', handleScrollAnimation);
+</script>
+
+</body>
+</html>

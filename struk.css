@@ -1,0 +1,31 @@
+/* --- STRUK / NOTA --- */
+.struk .nota {
+    background: #fff8f0; /* pastel lembut */
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: 20px auto;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    font-family: 'Courier New', monospace; /* kesan struk */
+}
+
+.struk .nota ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed #ccc;
+}
+
+.struk .nota li {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+}
+
+.struk .nota .total {
+    font-weight: bold;
+    text-align: right;
+    margin-top: 10px;
+    font-size: 18px;
+    color: #FF6F61;
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reservasi - Warung Makan Sedap</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- EmailJS -->
+<script src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+<script>
+    (function(){
+        emailjs.init("_40A6-1ilZL8ozhVX"); /* GANTI DI SINI */
+    })();
+</script>
+
+<script defer src="reservation.js"></script>
+
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>Warung Makan Sedap</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">Tentang</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+                <li><a href="reservation.html">Reservasi</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="reservation">
+    <div class="container">
+        <div class="reservation-box">
+            <h2>Reservasi Meja</h2>
+            <p id="tanggal"></p>
+            <p>Nomor Reservasi: <span id="reservationNumber"></span></p>
+            <hr class="dotted">
+
+            <form id="reservationForm">
+                <label for="name">Nama:</label>
+                <input type="text" id="name" required>
+
+                <label for="date">Tanggal Reservasi:</label>
+                <input type="date" id="date" required>
+
+                <label for="time">Waktu:</label>
+                <input type="time" id="time" required>
+
+                <label for="people">Jumlah Orang:</label>
+                <input type="number" id="people" min="1" required>
+
+                <label for="notes">Catatan (opsional):</label>
+                <textarea id="notes" placeholder="Misal: meja dekat jendela"></textarea>
+
+                <button type="submit" class="btn">Submit Reservasi</button>
+            </form>
+
+            <div id="reservationSummary" class="summary" style="display:none;">
+                <h3>Reservasi Berhasil!</h3>
+                <p id="summaryText"></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Tampilkan tanggal sekarang
+    const now = new Date();
+    document.getElementById('tanggal').textContent = 
+        "Tanggal Hari Ini: " + now.toLocaleDateString('id-ID');
+
+    // Nomor reservasi acak
+    document.getElementById('reservationNumber').textContent = 
+        Math.floor(Math.random() * 100000);
+
+    // Handle form submission
+    const form = document.getElementById('reservationForm');
+    const summary = document.getElementById('reservationSummary');
+    const summaryText = document.getElementById('summaryText');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const params = {
+            name: document.getElementById('name').value,
+            date: document.getElementById('date').value,
+            time: document.getElementById('time').value,
+            people: document.getElementById('people').value,
+            notes: document.getElementById('notes').value,
+            reservationNumber: document.getElementById('reservationNumber').textContent
+        };
+
+        // Kirim ke EmailJS
+        emailjs.send("service_mlqkjai", "template_u1i4e7p", params) /* GANTI DI SINI */
+        .then(() => {
+            summaryText.innerHTML = `
+                Hai <strong>${params.name}</strong>! 🎉<br>
+                Reservasi kamu untuk <strong>${params.people} orang</strong> 
+                pada <strong>${params.date}</strong> jam <strong>${params.time}</strong> berhasil.<br>
+                ${params.notes ? `Catatan: ${params.notes}` : ''}
+            `;
+
+            summary.style.display = 'block';
+            form.reset();
+        })
+        .catch((err) => {
+            alert("Gagal mengirim email, coba lagi ya!");
+            console.log(err);
+        });
+    });
+</script>
+
+</body>
+</html>

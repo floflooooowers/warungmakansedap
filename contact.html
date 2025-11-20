@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontak - Warung Makan Sedap</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1>Warung Makan Sedap</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">Tentang</a></li>
+                <li><a href="contact.html" class="active">Kontak</a></li>
+                <li><a href="reservation.html">Reservasi</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="contact fade-up">
+    <div class="container">
+        <h2>Hubungi Kami</h2>
+        <p>Silakan hubungi kami untuk kritik dan saran. Kami senang mendengar dari Anda!</p>
+
+        <div class="contact-info">
+            <p><strong>📍 Alamat:</strong> Jl. Kenanga No. 45, Jakarta</p>
+            <p><strong>📞 Telepon:</strong> +62 812-2950-8211</p>
+            <p><strong>✉️ Email:</strong> floflora665@gmail.com</p>
+            <p><strong>🕒 Jam Operasional:</strong> 08.00 - 21.00 WIB</p>
+        </div>
+
+        <!-- ✅ Form EmailJS -->
+        <form id="contact-form" class="contact-form">
+            <input type="text" name="name" placeholder="Nama Anda" required>
+            <input type="email" name="email" placeholder="Email Anda" required>
+            <textarea name="message" rows="5" placeholder="Tulis pesan Anda..." required></textarea>
+            <button type="submit" class="btn">Kirim Pesan</button>
+        </form>
+    </div>
+</section>
+
+
+
+<!-- ✅ Script EmailJS dengan waktu kirim -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+  (function(){
+    emailjs.init("_40A6-1ilZL8ozhVX"); // 🔑 Public Key EmailJS kamu
+  })();
+
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    // 🕒 Buat waktu kirim otomatis (format Indonesia)
+    const waktuSekarang = new Date();
+    const waktuKirim = waktuSekarang.toLocaleString('id-ID', {
+      weekday: 'long', year: 'numeric', month: 'long',
+      day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+
+    // 🔧 Kirim data ke EmailJS termasuk waktu kirim
+    emailjs.send('service_mlqkjai', 'template_p48ly5g', {
+      name: form.name.value,
+      email: form.email.value,
+      message: form.message.value,
+      time: waktuKirim // ini yang akan dikirim ke {{time}} di EmailJS
+    })
+    .then(function() {
+      alert('✅ Pesan berhasil dikirim pada ' + waktuKirim);
+      form.reset();
+    }, function(error) {
+      alert('❌ Gagal mengirim pesan: ' + JSON.stringify(error));
+    });
+  });
+</script>
+
+</body>
+</html>
